@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trois Qcalls intéressantes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --blue:#0C9EFF;
+  --blue-ink:#0077CC;
+  --bg:#FFFFFF;
+  --bg-subtle:#F9F9FB;
+  --fg:#151515;
+  --fg-2:#4A4A4A;
+  --fg-3:#7A7A82;
+  --line:#E8EBF3;
+  --line-strong:#C9CFDB;
+  --ok-bg:#E6F8EE;
+  --ok-fg:#14713F;
+  --warn-bg:#FFF6D7;
+  --warn-fg:#6B5200;
+  --btn-bg:#151515;
+  --btn-fg:#FFFFFF;
+  --rank:#E8EBF3;
+  --shadow:0 2px 6px rgba(21,21,21,.06),0 1px 2px rgba(21,21,21,.04);
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --blue-ink:#7ECEFF;
+    --bg:#151515;
+    --bg-subtle:#1D1D20;
+    --fg:#FFFFFF;
+    --fg-2:#C9CBD3;
+    --fg-3:#9A9CA6;
+    --line:#2C2D33;
+    --line-strong:#44464F;
+    --ok-bg:#12331F;
+    --ok-fg:#7BE0A8;
+    --warn-bg:#3A2F08;
+    --warn-fg:#FFD96B;
+    --btn-bg:#FFFFFF;
+    --btn-fg:#151515;
+    --rank:#2C2D33;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --blue-ink:#7ECEFF;
+  --bg:#151515;
+  --bg-subtle:#1D1D20;
+  --fg:#FFFFFF;
+  --fg-2:#C9CBD3;
+  --fg-3:#9A9CA6;
+  --line:#2C2D33;
+  --line-strong:#44464F;
+  --ok-bg:#12331F;
+  --ok-fg:#7BE0A8;
+  --warn-bg:#3A2F08;
+  --warn-fg:#FFD96B;
+  --btn-bg:#FFFFFF;
+  --btn-fg:#151515;
+  --rank:#2C2D33;
+  --shadow:none;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:56px 24px 80px}
+
+/* En-tête */
+.top{border-bottom:1px solid var(--line);padding-bottom:36px;margin-bottom:8px}
+.top h1{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(40px,7vw,68px);
+  line-height:1.02;
+  letter-spacing:-0.025em;
+  margin:0 0 20px;
+  max-width:14ch;
+}
+.top p{margin:0;max-width:62ch;color:var(--fg-2);font-size:17px}
+.top .scope{margin-top:14px;font-size:14px;color:var(--fg-3)}
+
+/* Une Qcall */
+.call{
+  display:grid;
+  grid-template-columns:96px 1fr;
+  column-gap:24px;
+  padding:48px 0;
+  border-bottom:1px solid var(--line);
+}
+.call:last-of-type{border-bottom:0}
+.rank{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:112px;
+  line-height:.8;
+  letter-spacing:-0.04em;
+  color:var(--rank);
+  user-select:none;
+}
+.call:first-of-type .rank{color:var(--blue)}
+.head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px 24px;margin-bottom:22px}
+.head h2{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(28px,4.4vw,38px);
+  line-height:1.08;
+  letter-spacing:-0.02em;
+  margin:0 0 8px;
+}
+.meta{margin:0;color:var(--fg-3);font-size:14px;font-variant-numeric:tabular-nums}
+.verdict{margin:0 0 26px;font-size:19px;line-height:1.4;font-weight:500;max-width:56ch}
+
+.listen{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--btn-bg);color:var(--btn-fg);
+  font-weight:600;font-size:15px;text-decoration:none;
+  padding:12px 20px 12px 16px;border-radius:999px;
+  white-space:nowrap;
+}
+.listen svg{width:18px;height:18px;flex:none}
+.listen:hover{background:var(--blue);color:#fff}
+.listen:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.cols{display:grid;grid-template-columns:5fr 7fr;gap:32px}
+.cols h3{
+  font-family:var(--body);
+  font-size:14px;font-weight:600;
+  color:var(--blue-ink);
+  margin:0 0 12px;
+}
+.cols p{margin:0 0 12px;color:var(--fg-2)}
+.facts{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+.facts li{
+  display:flex;justify-content:space-between;gap:16px;
+  padding:9px 0;border-bottom:1px solid var(--line);
+  font-size:14px;
+}
+.facts span:first-child{color:var(--fg-3)}
+.facts span:last-child{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.why{list-style:none;margin:0;padding:0}
+.why li{padding:0 0 16px 0;color:var(--fg-2)}
+.why li:last-child{padding-bottom:0}
+.why strong{display:block;color:var(--fg);font-weight:600;margin-bottom:2px}
+
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.note{border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.5}
+.note b{display:block;font-weight:600;margin-bottom:4px;font-size:14px}
+.note.ok{background:var(--ok-bg);color:var(--ok-fg)}
+.note.fix{background:var(--warn-bg);color:var(--warn-fg)}
+
+.foot{margin-top:24px;padding-top:28px;border-top:1px solid var(--line);color:var(--fg-3);font-size:14px;max-width:70ch}
+.foot p{margin:0 0 10px}
+
+@media (max-width:720px){
+  .wrap{padding:36px 18px 56px}
+  .call{grid-template-columns:1fr;padding:36px 0}
+  .rank{font-size:72px;margin-bottom:14px}
+  .cols{grid-template-columns:1fr;gap:28px}
+  .notes{grid-template-columns:1fr}
+  .listen{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Trois Qcalls intéressantes</h1>
+    <p>Trois appels où le cadrage, la découverte et la prise de rendez-vous tiennent debout de bout en bout. Pour chacun : l’enregistrement, le contexte de l’entreprise, et ce qui a fait la différence dans la conduite de l’appel.</p>
+    <p class="scope">Sélection faite sur 9 appels analysés en intégralité, parmi 60 enregistrements entre avril et novembre 2026.</p>
+  </header>
+
+  <!-- 1 — Daussan -->
+  <section class="call">
+    <div class="rank" aria-hidden="true">1</div>
+    <div>
+      <div class="head">
+        <div>
+          <h2>Groupe Daussan</h2>
+          <p class="meta">5 juin 2026, 28 minutes, avec le responsable financier arrivé en janvier</p>
+        </div>
+        <a class="listen" href="https://drive.google.com/file/d/14BWuqhGWcioY6aAax-kHQMtqSDiySp6X/view" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a.5.5 0 0 0 .77.42l10-6.5a.5.5 0 0 0 0-.84l-10-6.5A.5.5 0 0 0 8 5.5z"/></svg>
+          Écouter l’enregistrement
+        </a>
+      </div>
+
+      <p class="verdict">La plus aboutie : un prospect venu pour la plateforme agréée repart avec une démo calée et un second sujet ouvert sur la trésorerie.</p>
+
+      <div class="cols">
+        <div>
+          <h3>L’entreprise</h3>
+          <p>Groupe industriel familial fondé en 1936 à Woippy, en Moselle. Il fabrique des produits réfractaires pour la coulée de l’acier, et des produits d’isolation thermique et de protection incendie pour le bâtiment.</p>
+          <ul class="facts">
+            <li><span>Structure</span><span>Holding et 3 entités</span></li>
+            <li><span>France (production)</span><span>environ 22 M€</span></li>
+            <li><span>Turquie (production)</span><span>22 à 23 M€</span></li>
+            <li><span>Italie (négoce)</span><span>4 à 6 M€</span></li>
+            <li><span>ERP</span><span>SAP, en place depuis mars</span></li>
+            <li><span>Factures par an</span><span>6 000 reçues, 4 800 émises</span></li>
+            <li><span>Équipe finance</span><span>2 personnes</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Pourquoi elle a été bien menée</h3>
+          <ul class="why">
+            <li><strong>Le tri est fait en deux minutes.</strong>Relance client et notes de frais sont écartées dès le départ parce que SAP les couvre. Tout le temps restant va sur ce qui peut se vendre.</li>
+            <li><strong>Les données qui font un deal sont sur la table.</strong>Volumes de factures, besoin technique précis (rattacher la facture à la commande dans SAP), devis des intégrateurs jugés trop chers, Agicap dernier acteur consulté, décision la semaine suivante.</li>
+            <li><strong>La bascule vers la trésorerie fait sortir la vraie douleur.</strong>Il venait pour la PA. La question sur l’enjeu de trésorerie lui fait dire que tout est manuel, dans deux formats différents, sans vue d’ensemble et avec un cash mal utilisé.</li>
+            <li><strong>Le rendez-vous est pris pendant l’appel.</strong>Une heure de démo fixée au mercredi suivant, avec sa demande notée pour l’AE : séparer coût de projet et coût de licence.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notes">
+        <div class="note ok"><b>Issue</b>Démo d’une heure calée en direct. Trésorerie annoncée comme sujet de début 2027.</div>
+        <div class="note fix"><b>Le point à corriger</b>Ni le signataire ni le montant des devis concurrents n’ont été demandés.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 — Groussard -->
+  <section class="call">
+    <div class="rank" aria-hidden="true">2</div>
+    <div>
+      <div class="head">
+        <div>
+          <h2>Groussard Logistics</h2>
+          <p class="meta">8 septembre 2026, 18 minutes, avec la responsable finance et son collègue trésorerie</p>
+        </div>
+        <a class="listen" href="https://drive.google.com/file/d/1gH-FmpdkmA6fJdgbvOWAx8zz9FeJkpnS/view" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a.5.5 0 0 0 .77.42l10-6.5a.5.5 0 0 0 0-.84l-10-6.5A.5.5 0 0 0 8 5.5z"/></svg>
+          Écouter l’enregistrement
+        </a>
+      </div>
+
+      <p class="verdict">La plus efficace : qualifiée en 18 minutes, sans une question de trop, et une démo posée avec les deux utilisateurs.</p>
+
+      <div class="cols">
+        <div>
+          <h3>L’entreprise</h3>
+          <p>Groupe familial de transport routier et de logistique basé à Saint-Sauveur-des-Landes, en Ille-et-Vilaine, qui s’est développé par rachats successifs dans le Grand Ouest.</p>
+          <ul class="facts">
+            <li><span>Périmètre suivi</span><span>8 sociétés</span></li>
+            <li><span>Répartition</span><span>5 transport, 3 logistique</span></li>
+            <li><span>Chiffre d’affaires 2024</span><span>64 M€, en léger recul depuis</span></li>
+            <li><span>Comptabilité</span><span>Sage</span></li>
+            <li><span>Sage Tréso</span><span>Moyens de paiement uniquement</span></li>
+            <li><span>Prévisions et prêts intra-groupe</span><span>Excel</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Pourquoi elle a été bien menée</h3>
+          <ul class="why">
+            <li><strong>L’adaptation se fait dès la première minute.</strong>Les notes disaient que Sage Tréso était à pousser. Elle corrige, l’outil n’est pas utilisé, et l’échange repart de là sans s’accrocher à l’hypothèse de départ.</li>
+            <li><strong>La découverte s’arrête quand c’est mûr.</strong>Huit sociétés sur Excel, un contexte tendu, un besoin de réajuster chaque jour : c’est suffisant, et c’est dit explicitement pour ne pas faire doublon avec la démo.</li>
+            <li><strong>La crédibilité sectorielle fait le reste.</strong>Références transport et collègue spécialisé annoncés avant même la présentation, ce qui rend le rendez-vous suivant évident.</li>
+            <li><strong>La priorité est choisie par le prospect.</strong>Elle désigne le cash management, et l’AE arrive en démo avec un angle déjà validé par le prospect.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notes">
+        <div class="note ok"><b>Issue</b>Démo d’une heure calée le mercredi suivant à 17 h, avec les deux utilisateurs.</div>
+        <div class="note fix"><b>Le point à corriger</b>Le PDG « un peu moins » convaincu et les retards de paiement fournisseurs n’ont pas été creusés.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 — Sate -->
+  <section class="call">
+    <div class="rank" aria-hidden="true">3</div>
+    <div>
+      <div class="head">
+        <div>
+          <h2>Sate</h2>
+          <p class="meta">23 juillet 2026, 26 minutes, avec la direction financière du groupe</p>
+        </div>
+        <a class="listen" href="https://drive.google.com/file/d/1JOL2ZyDOfznj5bXc6xUIT9kppCvFzRNA/view" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a.5.5 0 0 0 .77.42l10-6.5a.5.5 0 0 0 0-.84l-10-6.5A.5.5 0 0 0 8 5.5z"/></svg>
+          Écouter l’enregistrement
+        </a>
+      </div>
+
+      <p class="verdict">La plus difficile des trois : une interlocutrice pressée, aux réponses courtes, dont il ressort malgré tout une cartographie complète et une échéance précise.</p>
+
+      <div class="cols">
+        <div>
+          <h3>L’entreprise</h3>
+          <p>Groupe de tableautiers (conception et fabrication de tableaux et armoires électriques), réuni sous la marque Les Bien Câblés. Sous LBO avec AMDG Private Equity depuis 2023, il grandit par acquisitions.</p>
+          <ul class="facts">
+            <li><span>Chiffre d’affaires annoncé</span><span>environ 35 M€</span></li>
+            <li><span>Sociétés</span><span>SER, Sate, Soluwatt, T2EI</span></li>
+            <li><span>Entités</span><span>6 en France, 1 en Tunisie</span></li>
+            <li><span>Banques</span><span>Une par société, toutes au pool LBO</span></li>
+            <li><span>Comptabilité</span><span>Cegid et Sage 100</span></li>
+            <li><span>Prévision de trésorerie</span><span>Aucun outil, gérée par entité</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Pourquoi elle a été bien menée</h3>
+          <ul class="why">
+            <li><strong>La préparation porte l’appel.</strong>Le LBO, le rachat de Soluwatt et l’historique des échanges sont connus d’avance. Elle n’a rien à réexpliquer, et les relances s’appuient sur des faits.</li>
+            <li><strong>Le fil est tenu face à des réponses fermées.</strong>Banque par banque, entité par entité, l’appel reconstitue un fonctionnement entièrement décentralisé, sans fichier de pilotage global.</li>
+            <li><strong>Le besoin est formulé par elle.</strong>Prévision et modélisation, « il me faut les deux », parce qu’un fonds est au capital. C’est le verbatim que l’AE pourra réutiliser.</li>
+            <li><strong>Les objections de calendrier sont traitées.</strong>Sur le changement d’outil comptable : la partie bancaire ne bouge pas et la bascule n’est pas facturée. Sur la taille minimale : le cœur de clientèle et l’étude de ROI.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notes">
+        <div class="note ok"><b>Issue</b>Reprise de contact convenue en octobre, pour un point autour du 19 au 24 novembre avec le futur RAF.</div>
+        <div class="note fix"><b>Le point à corriger</b>Elle proposait des dates : il fallait bloquer le créneau tout de suite plutôt que de reporter la prise de rendez-vous.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Les chiffres d’entreprise sont ceux annoncés par les interlocuteurs pendant les appels. Les descriptions d’activité proviennent de sources publiques (Le Journal des Entreprises, Le Moci, L’Industrie recrute).</p>
+    <p>Les liens ouvrent les enregistrements Google Meet stockés sur Google Drive : ils ne sont lisibles que par les personnes qui y ont accès.</p>
+  </footer>
+
+</div>
+</body>
+</html>
